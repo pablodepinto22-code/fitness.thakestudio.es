@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hablemos de tu proyecto · Thake Studio</title>
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav pad solid">
+  <a class="nav__logo" href="index.html" aria-label="thake studio"><img src="media/logo.svg" alt="thake studio" width="132" height="34"></a>
+<nav class="links" aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html">Proyectos</a><a href="reels.html">Reels</a><a href="servicios.html">Servicios</a></nav>  <a class="btn btn--solid" href="contacto.html" aria-current="page">Hablemos</a>
+</header>
+<main class="brief pad">
+  <div>
+    <span class="label">Thake Studio · Fitness</span>
+    <h1 id="titulo">Cuéntanos<br>tu proyecto.</h1>
+    <p>Al terminar se abrirá WhatsApp con tus respuestas. Podrás revisar el mensaje antes de enviarlo.</p>
+    <a href="mailto:info@thakestudio.es">Prefiero escribir por email ↗</a>
+  </div>
+  <form id="proyecto" aria-labelledby="titulo">
+    <label>¿Cómo te llamas?
+      <input name="nombre" autocomplete="name" required pattern=".*\S.*" maxlength="80" placeholder="Tu nombre">
+    </label>
+    <label>¿Dónde vamos a rodar?
+      <input name="centro" required pattern=".*\S.*" maxlength="120" placeholder="Centro y ciudad">
+    </label>
+    <label>¿Qué necesitas?
+      <select name="tipo" required>
+        <option value="">Elige una opción</option>
+        <option>Vídeo de presentación</option>
+        <option>Reels para redes sociales</option>
+        <option>Cobertura de un evento</option>
+        <option>Otro proyecto</option>
+        <option>Necesito asesoramiento</option>
+      </select>
+    </label>
+    <label>¿Algo más que debamos saber? (opcional)
+      <textarea name="detalles" rows="3" maxlength="500" placeholder="Fechas, objetivos o ideas para el rodaje"></textarea>
+    </label>
+    <button class="btn btn--solid" disabled>Continuar en WhatsApp ↗</button>
+    <noscript>Activa JavaScript para continuar o escríbenos por email.</noscript>
+  </form>
+</main>
+<script src="js/config.js"></script>
+<script>
+  const form = document.querySelector('#proyecto');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const message = [
+      'Hola, soy ' + data.get('nombre').trim() + '.',
+      'Lugar del rodaje: ' + data.get('centro').trim(),
+      'Proyecto: ' + data.get('tipo'),
+      data.get('detalles').trim()
+    ].join('\n').trim();
+    window.location.assign('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message));
+  });
+  form.querySelector('button').disabled = false;
+</script>
+</body>
+</html>
